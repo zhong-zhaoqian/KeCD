@@ -1,0 +1,35 @@
+# Full Graph + Knowledge Injection 预训练配置 (用于实验1对照组)
+# 与简化图预训练的区别：使用完整原子特征(273维)而非简化特征(114维)
+
+batch_size: 256
+warm_up: 10
+epochs: 80
+
+load_model: None
+eval_every_n_epochs: 1
+save_every_n_epochs: 20
+log_every_n_steps: 50
+logtime: 'fullgraph_pretrain'    # 模型保存目录名称，包含 "fullgraph" 标识
+
+fp16_precision: False
+init_lr: 0.0005
+weight_decay: 1e-4
+gpu: cuda:0
+
+model_type: dignn_fullgraph        # 使用新的模型类型标识
+model:
+  num_layer: 5
+  emb_dim: 300
+  feat_dim: 512
+  drop_ratio: 0.4
+  pool: mean
+
+aug: node
+dataset:
+  num_workers: 12
+  valid_size: 0.1
+  data_path: data/zinc15_250K_new123.csv
+
+loss:
+  temperature: 0.5
+  use_cosine_similarity: True

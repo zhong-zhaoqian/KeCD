@@ -1,0 +1,33 @@
+# Python and local editor state
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.venv/
+.env
+.env.*
+.ipynb_checkpoints/
+
+# Training outputs and local analysis
+/ckpt/**
+!/ckpt/20250105_1200_zhishi/
+!/ckpt/20250105_1200_zhishi/checkpoints/
+!/ckpt/20250105_1200_zhishi/checkpoints/config.yaml
+/finetune/
+/experiments/
+/figs/
+/tu/
+/pachong/
+*.xlsx
+
+# Legacy experiment copies and baseline snapshots
+/KE-Mol*/
+/KEGGCL-main/
+/onlyjianhua/
+/KCL-main/*
+!/KCL-main/LICENSE
+!/KCL-main/data/
+/KCL-main/data/*
+!/KCL-main/data/raw/
+/KCL-main/data/raw/*
+!/KCL-main/data/raw/zinc15_250K_2D.csv

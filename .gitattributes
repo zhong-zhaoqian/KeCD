@@ -1,0 +1,2 @@
+# Preserve dataset bytes for SHA-256 verification across platforms.
+*.csv -text

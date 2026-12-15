@@ -1,0 +1,38 @@
+# 实验2：双增强图互补性验证 预训练配置
+# 三种预训练模式:
+# - AEG-only: 仅使用属性增强图
+# - REG-only: 仅使用关系增强图
+# - Dual: 双图对比学习 (KeCD)
+
+batch_size: 256
+warm_up: 10
+epochs: 80
+
+load_model: None
+eval_every_n_epochs: 1
+save_every_n_epochs: 20
+log_every_n_steps: 50
+logtime: 'exp2_pretrain'    # 模型保存目录名称
+
+fp16_precision: False
+init_lr: 0.0005
+weight_decay: 1e-4
+gpu: cuda:0
+
+model_type: dignn_exp2
+model:
+  num_layer: 5
+  emb_dim: 300
+  feat_dim: 512
+  drop_ratio: 0.4
+  pool: mean
+
+aug: node
+dataset:
+  num_workers: 12
+  valid_size: 0.1
+  data_path: data/zinc15_250K_new123.csv
+
+loss:
+  temperature: 0.5
+  use_cosine_similarity: True

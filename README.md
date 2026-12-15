@@ -4,6 +4,8 @@ KeCD is a molecular property prediction framework based on knowledge-enhanced gr
 
 ## Quick start
 
+The GitHub source release requires two local data files. Place the reference ZINC15 CSV from the [KCL project](https://github.com/ZJU-Fangyin/KCL) at `KCL-main/data/raw/zinc15_250K_2D.csv` and the benchmark CSV with header `smiles,mu,...` at `data/qm9.csv` before running the default protocol.
+
 Clone the repository and install the dependencies listed in the [reproducibility guide](REPRODUCIBILITY.md#running-the-code). From the project root, run:
 
 ```bash
@@ -17,7 +19,7 @@ The default configuration uses seed `42`, the bundled ZINC15 reference input, an
 
 ## Data and evaluation
 
-- [data/](data/) contains the downstream molecular benchmark CSVs. The ZINC15 reference input is included under [KCL-main/data/raw/](KCL-main/data/raw/), with provenance from the [KCL project](https://github.com/ZJU-Fangyin/KCL).
+- [data/](data/) contains the downstream molecular benchmark CSVs. The default protocol also uses ZINC15 and QM9.
 - [element/](element/) contains the fixed elemental feature and relation tables used to construct the knowledge-augmented views.
 - [config.yaml](config.yaml) defines the pretraining run. The pipeline removes duplicate identities and screens the pretraining data against the configured benchmark CSVs.
 - Downstream benchmarks use scaffold groups and a target split of 80% training, 10% validation, and 10% test. Each run records its effective settings, data hashes, and split membership.

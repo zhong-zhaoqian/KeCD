@@ -1,0 +1,33 @@
+batch_size: 64           # batch size
+seed: 42                 # seed for the revised reference run
+epochs: 50                  # total number of epochs
+eval_every_n_epochs: 1          # validation frequency
+fine_tune_from: kecd_seed42  # subdirectory of the revised pretraining run in ./ckpt
+require_benchmark_exclusion: true
+log_every_n_steps: 50           # print training log frequency
+fp16_precision: False           # float precision 16 (i.e. True/False)
+init_lr: 0.0005              # learning rate for all layers
+init_base_lr: 0.0001      # learning rate for base GNN encoder
+weight_decay: 1e-6    # weight decay of Adam (smaller for classification)
+use_class_weight: True     # use class weights for imbalanced classification
+early_stopping_patience: 15  # early stopping patience (epochs without improvement)
+gpu: cuda:0                     # training GPU
+task_name: Lipo # name of fine-tuning benchmark, inlcuding
+                                # classifications: BBBP/BACE/ClinTox/Tox21/HIV/SIDER/MUV
+                                # regressions: FreeSolv/ESOL/Lipo/qm7/qm8/qm9
+
+model_type: dignn                 # GNN backbone
+model:
+  num_layer: 5                  # number of graph conv layers
+  emb_dim: 300                  # embedding dimension in graph conv layers
+  feat_dim: 512                 # output feature dimention
+  drop_ratio: 0.3          # dropout ratio
+  pool: mean                    # readout pooling (i.e., mean/max/add)
+
+
+dataset:
+  num_workers: 4                # dataloader number of workers
+  valid_size: 0.1               # ratio of validation data
+  test_size: 0.1                # ratio of test data
+  splitting: scaffold # data splitting (i.e., random/scaffold/stratified )
+  task: regression      #classification,regression
